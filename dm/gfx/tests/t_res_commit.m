@@ -154,6 +154,17 @@ int main(void) { @autoreleasepool {
     up_wait_zero(&g_up_pending, WS_DIAG);
     CHECK("the worker retires staging before freeing the slot", weak_staging == nil && !atomic_load(&g_up_alloc_busy[staging_slot]));
     log_new();
+
+    // Batching: removal-only queues under RES_REMOVE_BATCH defer commit until an add or full commit
+    id<MTLBuffer> b1 = buf(4096), b2 = buf(4096);
+    res_add(b1); res_commit_batch();
+    CHECK("res_commit_batch commits queued additions", [g_res containsAllocation:b1] && !res_pending());
+    uint64_t commits_before = g_rs_commits;
+    res_remove(b1); res_commit_batch();
+    CHECK("res_commit_batch defers a small removal-only queue", g_rs_commits == commits_before && res_pending());
+    res_add(b2); res_commit_batch();
+    CHECK("res_commit_batch flushes deferred removals when an addition arrives", g_rs_commits == commits_before + 1 && [g_res containsAllocation:b2] && ![g_res containsAllocation:b1] && !res_pending());
+    res_remove(b2); res_commit();
     for (id<MTLBuffer> s in small) res_remove(s);
     res_remove(a); res_commit();
     printf("t_res_commit: %d checks, %d failed\n", checks, failed);

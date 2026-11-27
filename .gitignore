@@ -11,3 +11,7 @@ dm/games/*/cb_extent.tsv
 .coverage
 .coverage.*
 /coverage.json
+# internal optimisation research docs
+optimisations/
+# own GEMINI.md file
+GEMINI.md

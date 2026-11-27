@@ -1,0 +1,37 @@
+# Game profile of Lunar Remastered Collection (Switch, update v196608 = 1.0.3): program 0, the launcher, of one game of three programs.
+# CRIWARE (CPK) on NVN, SDK 18.3.2; subsdk0 is NintendoSDK_movie.
+
+# ---- Identity ----
+title_id	0100DCD01E9EE000
+program_id	0100DCD01E9EE000
+
+# ---- App ----
+name	LUNAR Remastered Collection
+ipa	LunarRemasteredCollection.ipa
+app_category	public.app-category.games
+pad_layout	simple
+
+# ---- Programs ----
+# Three programs in one application: this launcher starts Lunar 1 and Lunar 2 with oe::ExecuteProgram.
+programs	1=0100DCD01E9EE001 2=0100DCD01E9EE002
+
+# ---- Versions ----
+build	v196608	1.0.3	main=ab67aa22b6e39923eacbc6d59ea76f85	sdk=f118ae1c2e7728471aaf1a0d58484968
+package	v196608
+shader_versions	v196608
+
+# ---- Files ----
+modules	main sdk
+romfs_marker	data_l.cpk
+zip_store	.cpk:.metallib
+
+# ---- Memory ----
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x0
+
+# ---- Shader split ----
+shader_groups	/=romfs
+shader_note	LUNAR Remastered Collection shaders
